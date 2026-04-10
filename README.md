@@ -1,59 +1,61 @@
 # 🔐 CipherVault: Secure Local Password Manager
 
-CipherVault adalah aplikasi Desktop Password Manager lokal yang modern dan aman, dibangun menggunakan Python dan CustomTkinter. Proyek ini mendemonstrasikan implementasi kriptografi standar industri untuk melindungi kredensial digital secara *offline*.
+CipherVault is a modern, secure, and offline desktop password manager built with Python and CustomTkinter. This project demonstrates the implementation of industry-standard cryptography to protect your digital credentials locally.
 
 ![Status: Completed](https://img.shields.io/badge/Status-Completed-success)
 ![Platform: Windows](https://img.shields.io/badge/Platform-Windows-blue)
 ![Python: 3.x](https://img.shields.io/badge/Python-3.x-yellow)
 
-## 🌟 Fitur Utama
+## 🌟 Key Features
 
-* **🔐 Autentikasi Super Aman:** Menggunakan algoritma **Argon2id** untuk melakukan *hashing* pada Master Password, standar terkini yang tahan terhadap serangan *brute-force* dan GPU.
-* **🛡️ Enkripsi Standar Militer (AEAD):** Menyimpan data kredensial menggunakan **AES-256-GCM**. Kunci enkripsi diturunkan dari Master Password menggunakan Key Derivation Function (KDF) **Scrypt**. Integritas data terjamin (data tidak bisa dimodifikasi di luar aplikasi).
-* **💻 Penyimpanan Lokal (Offline):** Menggunakan database SQLite lokal (`vault.db`) yang terisolasi di mesin Anda tanpa koneksi *cloud*, memastikan data Anda tetap berada di tangan Anda.
-* **🎲 Generator Sandi Kuat:** Dilengkapi dengan pembuat kata sandi acak CSPRNG (Cryptographically Secure Pseudorandom Number Generator) yang aman.
-* **📊 Visual Strength Meter:** Kalkulator kekuatan kata sandi berbasis *Shannon Entropy* secara *real-time*.
-* **🎨 UI/UX Modern:** Antarmuka responsif yang mendukung *Dark Mode* dan *Light Mode*, dibangun dengan CustomTkinter.
+* **🔐 Ultra-Secure Authentication:** Utilizes **Argon2id** for Master Password hashing—the current industry standard that is highly resistant to brute-force and GPU-based attacks.
+* **🛡️ Military-Grade Encryption (AEAD):** Secures your credentials using **AES-256-GCM**. The Data Encryption Key (DEK) is securely derived from your Master Password using the **Scrypt** Key Derivation Function (KDF). This ensures both confidentiality and data integrity (tamper-proof).
+* **💻 Offline-First Storage:** Leverages a local SQLite database (`vault.db`) fully isolated on your machine without any cloud connectivity, ensuring your data remains entirely in your hands.
+* **🎲 Robust Password Generator:** Features a built-in Cryptographically Secure Pseudorandom Number Generator (CSPRNG) for creating strong, random passwords on the fly.
+* **📊 Visual Strength Meter:** Real-time password strength calculation based on *Shannon Entropy*.
+* **🎨 Modern UI/UX:** A fully responsive and sleek interface with Dark/Light mode support, powered by CustomTkinter.
 
-## 🛠️ Arsitektur Keamanan
-1. **Master Password** tidak pernah disimpan dalam bentuk teks biasa (plaintext).
-2. **Jalur Autentikasi:** Master Password di-hash menggunakan Argon2id untuk memverifikasi identitas pengguna.
-3. **Jalur Enkripsi:** Master Password dilewatkan melalui Scrypt dengan *Salt* acak untuk menghasilkan *Data Encryption Key* (DEK) 32-byte. DEK inilah yang digunakan oleh AES-256-GCM untuk mengenkripsi brankas.
-4. **Zero-Knowledge UI:** Password mentah (plaintext) hanya eksis di memori (RAM) sesaat sebelum disalin ke *clipboard*, lalu segera dihapus.
+## 🛠️ Security Architecture
 
-## 🚀 Cara Instalasi & Menjalankan (Panduan Windows)
+1. **Zero Plaintext Storage:** The Master Password is never saved to the disk in plain text.
+2. **Authentication Flow:** The input password is hashed using Argon2id to securely verify user identity.
+3. **Encryption Flow:** The Master Password is passed through Scrypt alongside a randomized cryptographic salt to derive a 32-byte Data Encryption Key (DEK). This DEK is then used by the AES-256-GCM cipher to encrypt and decrypt the vault.
+4. **Zero-Knowledge UI:** Decrypted passwords only exist temporarily in volatile memory (RAM) right before being copied to the clipboard, after which the variables are promptly cleared.
 
-Ikuti langkah-langkah mudah ini untuk mencoba CipherVault di komputer Anda:
+## 🚀 Installation & Usage (Windows Guide)
 
-### Prasyarat:
-* Pastikan Anda telah menginstal **Python 3.8 atau lebih baru**.
-* Git (opsional, untuk *cloning*).
+Follow these steps to run CipherVault on your local machine:
 
-### Langkah 1: Unduh Proyek
-Buka terminal (CMD/PowerShell) dan jalankan perintah indentasi di bawah ini:
+### Prerequisites:
+* **Python 3.8 or higher** installed on your system.
+* Git (optional, for cloning).
 
-    git clone [https://github.com/razanhaqiyya/CipherVault.git](https://github.com/razanhaqiyya/CipherVault.git)
+### Step 1: Download the Project
+Open your terminal (CMD/PowerShell) and run the following commands:
+
+    git clone https://github.com/razanhaqiyya/CipherVault.git
     cd CipherVault
 
-*(Atau Anda bisa mengunduh file ZIP secara langsung dari halaman GitHub ini dan mengekstraknya).*
+*(Alternatively, you can download the ZIP file directly from this repository and extract it).*
 
-### Langkah 2: Instalasi Otomatis
-Kami telah menyediakan skrip *batch* untuk mempermudah pengaturan *Virtual Environment* dan instalasi *library* pendukung.
-* Klik ganda pada file **setup.bat**.
-* Tunggu hingga proses instalasi selesai (terminal akan menutup sendiri atau meminta Anda menekan tombol).
+### Step 2: Automated Installation
+We provide an automated batch script to set up the Virtual Environment and install all required dependencies seamlessly.
+* Double-click the **`setup.bat`** file.
+* Wait for the installation to finish (the terminal will close automatically or prompt you to press any key).
 
-### Langkah 3: Buka Aplikasi
-Setelah instalasi selesai, Anda tidak perlu menggunakan terminal lagi.
-* Klik ganda pada file **Start_CipherVault.bat** setiap kali Anda ingin membuka aplikasi.
+### Step 3: Launch the Application
+Once installed, you no longer need to use the terminal.
+* Simply double-click the **`Start_CipherVault.bat`** file whenever you want to open the application. 
 
 ## 📦 Tech Stack
+
 * **Language:** Python
 * **GUI Framework:** CustomTkinter
 * **Cryptography:** `cryptography` (AES-GCM, Scrypt), `argon2-cffi`
 * **Database:** SQLite3
 
 ## ⚠️ Disclaimer
-Proyek ini dibangun untuk tujuan edukasi. Meskipun menggunakan algoritma standar industri, sangat disarankan untuk melakukan audit keamanan mandiri sebelum menggunakannya untuk menyimpan data yang sangat sensitif.
+This project was built for educational purposes. While it implements industry-standard cryptographic algorithms, independent security auditing is highly recommended before using it to store critically sensitive data.
 
 ---
-*Dibuat oleh Razan - Computer Engineering Student*
+*Built by Razan - Computer Engineering Student*
