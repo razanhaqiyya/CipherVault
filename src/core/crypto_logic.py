@@ -29,7 +29,7 @@ def derive_encryption_key(password: str, salt: bytes) -> bytes:
     )
     return kdf.derive(password.encode('utf-8'))
 
-def encrypt_data(key: bytes, plaintext: str) -> tuple[bytes, bytes]:
+def encrypt_data(key: bytes, plaintext: str) -> tuple:
     """Mengenripsi string data menggunakan AES-256-GCM. Mengembalikan (nonce, ciphertext)."""
     aesgcm = AESGCM(key)
     nonce = os.urandom(12) # GCM merekomendasikan nonce 12 byte

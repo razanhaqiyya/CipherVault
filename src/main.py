@@ -20,7 +20,7 @@ class CipherVaultApp(ctk.CTk):
         
         # Variabel Sesi (Sangat Penting!)
         # Key ini HANYA hidup di RAM selama aplikasi terbuka dan sudah di-unlock
-        self.session_key: bytes | None = None
+        self.session_key = None
         
         self.current_frame = None
         self.check_initial_state()
